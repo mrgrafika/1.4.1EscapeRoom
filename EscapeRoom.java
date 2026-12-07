@@ -37,6 +37,8 @@ public class EscapeRoom
 
     // size of one space on the board, in pixels
     int m = 60;
+    // points lost for a command the game does not know
+    int invalidPenalty = 5;
     int score = 0;
 
     // set up game
@@ -72,6 +74,11 @@ public class EscapeRoom
       else if (input.equals("quit") || input.equals("q"))
       {
         play = false;
+      }
+      else
+      {
+        System.out.println("INVALID COMMAND. Type help to see the commands.");
+        score -= invalidPenalty;
       }
 
       System.out.println("score=" + score);
