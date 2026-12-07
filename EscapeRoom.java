@@ -5,8 +5,6 @@
 * 10/10/2019
 * Copyright(c) 2019 PLTW to present. All rights reserved
 */
-import java.util.Scanner;
-
 /**
  * Create an escape room game where the player must navigate
  * to the other side of the screen in the fewest steps, while
@@ -37,32 +35,23 @@ public class EscapeRoom
     GameGUI game = new GameGUI();
     game.createBoard();
 
-    // size of move
-    int m = 60; 
-    // individual player moves
-    int px = 0;
-    int py = 0; 
-    
     int score = 0;
 
-    Scanner in = new Scanner(System.in);
-    String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
-    "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
-  
     // set up game
     boolean play = true;
     while (play)
     {
+      // UserInput.getLine is a static method, called on the class name
+      System.out.print("Enter command: ");
+      String input = UserInput.getLine().trim().toLowerCase();
 
-      // get user command and validate
-      System.out.print("Enter command:");
-      String input = UserInput.getValidInput(validCommands);
+      // compound Boolean: either the full word or the short form quits
+      if (input.equals("quit") || input.equals("q"))
+      {
+        play = false;
+      }
 
-	    /* process user commands*/
-    
-      /* uncomment when user quits */
-      // play = false;
+      System.out.println("score=" + score);
     }
 
     score += game.endGame();
