@@ -65,6 +65,10 @@ public class EscapeRoom
       {
         score = scoreMove(score, game.movePlayer(0, m));
       }
+      else if (input.equals("help") || input.equals("?"))
+      {
+        printHelp();
+      }
       else if (input.equals("quit") || input.equals("q"))
       {
         play = false;
@@ -77,6 +81,19 @@ public class EscapeRoom
 
     System.out.println("score=" + score);
     System.out.println("steps=" + game.getSteps());
+  }
+
+  /** Show every valid command. Does not change the score. */
+  private static void printHelp()
+  {
+    System.out.println("Commands:");
+    System.out.println("  right (r), left (l), up (u), down (d): move 1 space");
+    System.out.println("  jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd): jump over 1 space");
+    System.out.println("  pickup (p): pick up a prize");
+    System.out.println("  spring (s): spring the trap under you");
+    System.out.println("  replay: show score and steps, then reset the board");
+    System.out.println("  help (?): show this list");
+    System.out.println("  quit (q): end the game");
   }
 
   /**
