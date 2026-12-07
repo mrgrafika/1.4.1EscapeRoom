@@ -35,6 +35,8 @@ public class EscapeRoom
     GameGUI game = new GameGUI();
     game.createBoard();
 
+    // size of one space on the board, in pixels
+    int m = 60;
     int score = 0;
 
     // set up game
@@ -45,8 +47,25 @@ public class EscapeRoom
       System.out.print("Enter command: ");
       String input = UserInput.getLine().trim().toLowerCase();
 
-      // compound Boolean: either the full word or the short form quits
-      if (input.equals("quit") || input.equals("q"))
+      // compound Boolean: either the full word or the short form works
+      if (input.equals("right") || input.equals("r"))
+      {
+        score = scoreMove(score, game.movePlayer(m, 0));
+      }
+      else if (input.equals("left") || input.equals("l"))
+      {
+        score = scoreMove(score, game.movePlayer(-m, 0));
+      }
+      else if (input.equals("up") || input.equals("u"))
+      {
+        // screen y grows downward, so up is negative
+        score = scoreMove(score, game.movePlayer(0, -m));
+      }
+      else if (input.equals("down") || input.equals("d"))
+      {
+        score = scoreMove(score, game.movePlayer(0, m));
+      }
+      else if (input.equals("quit") || input.equals("q"))
       {
         play = false;
       }
@@ -58,6 +77,27 @@ public class EscapeRoom
 
     System.out.println("score=" + score);
     System.out.println("steps=" + game.getSteps());
+  }
+
+  /**
+   * Update the score after a move.
+   *
+   * @param score the score before the move
+   * @param result what movePlayer returned: 0 if the player moved,
+   *               or a negative penalty for a wall or the edge of the grid
+   * @return the new score
+   */
+  private static int scoreMove(int score, int result)
+  {
+    if (result == 0)
+    {
+      score++;
+    }
+    else
+    {
+      score += result;
+    }
+    return score;
   }
 }
 
