@@ -58,12 +58,3 @@ Task status is in [BACKLOG.md](BACKLOG.md).
 ## Credits
 
 - `GameGUI.java`, `UserInput.java`, the starter `EscapeRoom.java` and images: PLTW, Copyright (c) 2019.
-- AI tool: Claude Code helped plan the work split and write Rudra's features and these docs.
-
-## Sergey: how to add your part
-
-1. `git clone https://github.com/mrgrafika/1.4.1EscapeRoom.git` (or `git pull` if you already have it).
-2. In `EscapeRoom.java`, add your commands as new `else if` branches **above** the final `else`. Until then they count as invalid.
-3. Jumps move `2 * m`; pass the result to `scoreMove` like the moves do.
-4. For pickup, spring and replay, add the returned value to `score`. Read `getSteps()` before `replay()`, which resets it.
-5. Commit after each feature from your own GitHub account, `git push`, and update your rows in `BACKLOG.md`.
