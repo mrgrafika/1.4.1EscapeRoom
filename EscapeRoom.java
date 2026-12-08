@@ -39,6 +39,7 @@ public class EscapeRoom
     int m = 60;
     // points lost for a command the game does not know
     int invalidPenalty = 5;
+    int trapPenalty = 5;
     int score = 0;
 
     // set up game
@@ -86,6 +87,18 @@ public class EscapeRoom
       else if (input.equals("pickup") || input.equals("p"))
       {
         score += game.pickupPrize();
+      }
+      else if (input.equals("spring") || input.equals("s"))
+      {
+        if (game.isTrap(0, 0))
+        {
+          score += game.springTrap(0, 0);
+        }
+        else
+        {
+          System.out.println("THERE IS NO TRAP HERE TO SPRING");
+          score -= trapPenalty;
+        }
       }
       else if (input.equals("help") || input.equals("?"))
       {
