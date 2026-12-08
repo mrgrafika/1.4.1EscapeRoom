@@ -3,7 +3,6 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.Image;
-import java.awt.Point;
 
 import javax.swing.JComponent;
 import javax.swing.JFrame;
@@ -30,6 +29,7 @@ public class GameGUI extends JComponent
   private static final int GRID_H = 5;
   private static final int START_LOC_X = 15;
   private static final int START_LOC_Y = 15;
+  private static final int ITEM_SIZE = 15;
   
   // initial placement of player
   int x = START_LOC_X; 
@@ -40,7 +40,6 @@ public class GameGUI extends JComponent
 
   // player image and info
   private Image player;
-  private Point playerLoc;
   private int playerSteps;
 
   // walls, prizes, traps
@@ -86,9 +85,6 @@ public class GameGUI extends JComponent
     } catch (Exception e) {
      System.err.println("Could not open file player.png");
     }
-    // save player location
-    playerLoc = new Point(x,y);
-
     // create the game frame
     frame = new JFrame();
     frame.setTitle("EscapeRoom");
@@ -339,9 +335,9 @@ public class GameGUI extends JComponent
   
     // resize prizes and traps to "reactivate" them
     for (Rectangle p: prizes)
-      p.setSize(SPACE_SIZE/3, SPACE_SIZE/3);
+      p.setSize(ITEM_SIZE, ITEM_SIZE);
     for (Rectangle t: traps)
-      t.setSize(SPACE_SIZE/3, SPACE_SIZE/3);
+      t.setSize(ITEM_SIZE, ITEM_SIZE);
 
     // move player to start of board
     x = START_LOC_X;
@@ -403,9 +399,8 @@ public class GameGUI extends JComponent
       g2.fill(r);
     }
    
-    // draw player, saving its location
+    // draw player
     g.drawImage(player, x, y, 40,40, null);
-    playerLoc.setLocation(x,y);
   }
 
   /*------------------- private methods -------------------*/
@@ -424,7 +419,7 @@ public class GameGUI extends JComponent
       int w = rand.nextInt(GRID_W);
 
       Rectangle r;
-      r = new Rectangle((w*s + 15),(h*s + 15), 15, 15);
+      r = new Rectangle((w*s + 15),(h*s + 15), ITEM_SIZE, ITEM_SIZE);
       prizes[numPrizes] = r;
      }
   }
@@ -443,7 +438,7 @@ public class GameGUI extends JComponent
       int w = rand.nextInt(GRID_W);
 
       Rectangle r;
-      r = new Rectangle((w*s + 15),(h*s + 15), 15, 15);
+      r = new Rectangle((w*s + 15),(h*s + 15), ITEM_SIZE, ITEM_SIZE);
       traps[numTraps] = r;
      }
   }
@@ -484,8 +479,7 @@ public class GameGUI extends JComponent
   {
     int score;
 
-    double px = playerLoc.getX();
-    if (px > (WIDTH - 2*SPACE_SIZE))
+    if (x > (WIDTH - 2*SPACE_SIZE))
     {
       System.out.println("YOU MADE IT!");
       score = endVal;
