@@ -6,7 +6,7 @@ Move a player across a grid to the far right side, avoiding walls and invisible 
 
 ![Game board with walls, coins and the player](screenshots/board.png)
 
-**Status:** Rudra's features are done. Sergey's are to do.
+**Status:** Both sets of player commands are implemented.
 
 ## Run it
 
@@ -39,7 +39,7 @@ Task status is in [BACKLOG.md](BACKLOG.md).
 | `jump` `jumpleft` `jumpup` `jumpdown` | `jr` `jl` `ju` `jd` | Jump over 1 space | Sergey |
 | `pickup` | `p` | Pick up a prize | Sergey |
 | `spring` | `s` | Spring the trap under you | Sergey |
-| `replay` | | Show score and steps, reset the board | Sergey |
+| `replay` | | Show final score and steps, then restart the same board at 0 points | Sergey |
 | `help` | `?` | List commands (score unchanged) | Rudra |
 | `quit` | `q` | End the game | Rudra |
 
@@ -47,7 +47,7 @@ Task status is in [BACKLOG.md](BACKLOG.md).
 
 | Event | Points |
 |---|---|
-| Successful move | +1 |
+| Successful move or jump | +1 |
 | Hit a wall or leave the grid | -5 |
 | Invalid command | -5 |
 | Quit at the far right / before it | +10 / -10 |
