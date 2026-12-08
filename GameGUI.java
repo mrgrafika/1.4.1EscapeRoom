@@ -265,14 +265,10 @@ public class GameGUI extends JComponent
    */
   public int pickupPrize()
   {
-    double px = playerLoc.getX();
-    double py = playerLoc.getY();
-
     for (Rectangle p: prizes)
     {
-      // DEBUG: System.out.println("prizex:" + p.getX() + " prizey:" + p.getY() + "\npx: " + px + " py:" + py);
       // if location has a prize, pick it up
-      if (p.getWidth() > 0 && p.contains(px, py))
+      if (p.getWidth() > 0 && p.contains(x, y))
       {
         System.out.println("YOU PICKED UP A PRIZE!");
         p.setSize(0,0);

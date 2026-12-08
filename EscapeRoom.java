@@ -83,6 +83,10 @@ public class EscapeRoom
       {
         score = scoreMove(score, game.movePlayer(0, 2 * m));
       }
+      else if (input.equals("pickup") || input.equals("p"))
+      {
+        score += game.pickupPrize();
+      }
       else if (input.equals("help") || input.equals("?"))
       {
         printHelp();
