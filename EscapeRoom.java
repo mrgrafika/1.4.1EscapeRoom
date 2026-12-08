@@ -9,6 +9,13 @@
  * Create an escape room game where the player must navigate
  * to the other side of the screen in the fewest steps, while
  * avoiding obstacles and collecting prizes.
+ *
+ * How the requirements are met:
+ *  - Running score: the variable score, updated with what GameGUI returns
+ *  - Move and jump: movePlayer by 1 or 2 spaces, scored in scoreMove
+ *  - Prize and trap: pickupPrize, isTrap and springTrap
+ *  - Replay and quit: replay restarts the board, quit ends the while loop
+ *  - Help leaves the score alone, an unknown command loses points
  */
 public class EscapeRoom
 {
@@ -55,6 +62,7 @@ public class EscapeRoom
       {
         score = scoreMove(score, game.movePlayer(0, m));
       }
+      // a jump moves 2 spaces; movePlayer still blocks it if a wall is in the way
       else if (input.equals("jump") || input.equals("jr"))
       {
         score = scoreMove(score, game.movePlayer(2 * m, 0));
@@ -71,10 +79,12 @@ public class EscapeRoom
       {
         score = scoreMove(score, game.movePlayer(0, 2 * m));
       }
+      // pickupPrize returns points for a prize, or a penalty if there is none
       else if (input.equals("pickup") || input.equals("p"))
       {
         score += game.pickupPrize();
       }
+      // check for a trap under the player before springing it
       else if (input.equals("spring") || input.equals("s"))
       {
         if (game.isTrap(0, 0))
@@ -87,6 +97,7 @@ public class EscapeRoom
           score -= trapPenalty;
         }
       }
+      // save the step count first because replay resets it
       else if (input.equals("replay"))
       {
         int steps = game.getSteps();
